@@ -1,0 +1,378 @@
+====================================================
+  HAVEN — Cameroon Real Estate Platform
+  Project Setup & Run Guide
+====================================================
+
+----------------------------------------------------
+TECH STACK
+----------------------------------------------------
+
+Frontend
+  - React 19 + TypeScript
+  - Vite 7 (build tool & dev server)
+  - Tailwind CSS v4
+  - shadcn/ui (new-york style) — component library
+  - react-router-dom v7 — client-side routing
+  - lucide-react — icon library
+  - next-themes — dark/light mode
+
+Backend
+  - Supabase — database, auth, row-level security
+  - @supabase/supabase-js v2 — JS client
+
+Forms & Validation
+  - react-hook-form v7
+  - @hookform/resolvers
+  - zod v4
+
+UI Utilities
+  - class-variance-authority
+  - clsx + tailwind-merge
+  - tw-animate-css
+  - sonner (toast notifications)
+  - recharts (charts)
+  - embla-carousel-react
+  - vaul (drawer)
+  - cmdk (command palette)
+  - radix-ui (accessible primitives)
+
+Fonts (loaded via Google Fonts in src/index.css)
+  - Fraunces — display/heading font (editorial serif)
+  - DM Sans  — body text font (humanist sans-serif)
+
+----------------------------------------------------
+PREREQUISITES
+----------------------------------------------------
+
+1. Node.js v18 or higher  →  https://nodejs.org
+2. npm v9+ (comes with Node)
+3. A Supabase project (free tier works fine)
+   →  https://supabase.com
+4. A Google Maps API key with Maps Embed API enabled
+   →  https://console.cloud.google.com
+
+----------------------------------------------------
+ENVIRONMENT VARIABLES
+----------------------------------------------------
+
+The .env file in the project root should contain:
+
+  VITE_SUPABASE_URL=https://your-project.supabase.co
+  VITE_SUPABASE_ANON_KEY=your-anon-key-here
+  VITE_GOOGLE_MAPS_API_KEY=your-google-maps-api-key
+
+Find Supabase credentials in:
+  Project Settings → API → Project URL + anon/public key
+
+For Google Maps:
+  1. Go to https://console.cloud.google.com
+  2. Enable "Maps Embed API" and "Maps JavaScript API"
+  3. Create an API key and restrict it to your domain
+  4. Add the key as VITE_GOOGLE_MAPS_API_KEY in .env
+
+IMPORTANT: Restrict your Google Maps API key to your
+domain in Google Cloud Console to prevent abuse.
+
+----------------------------------------------------
+SUPABASE DATABASE SETUP
+----------------------------------------------------
+
+The migration file has already been applied if you
+are using the Supabase MCP integration. Otherwise,
+apply it manually from the Supabase dashboard.
+
+Tables created:
+  - listings         (all property/service listings)
+  - profiles         (user profile data)
+  - saved_listings   (auth-gated user saves)
+  - payment_methods  (user payment accounts)
+
+Row Level Security is enabled on all tables.
+Listings are publicly readable; saved_listings and
+payment_methods are scoped to the authenticated owner.
+
+----------------------------------------------------
+RUNNING THE PROJECT LOCALLY
+----------------------------------------------------
+
+Step 1 — Install dependencies:
+
+  npm install
+
+Step 2 — Start the development server:
+
+  npm run dev
+
+Step 3 — Open in browser:
+
+  http://localhost:5173
+
+----------------------------------------------------
+BUILD FOR PRODUCTION
+----------------------------------------------------
+
+  npm run build
+
+Output goes to the dist/ folder.
+Preview the production build locally:
+
+  npm run preview
+
+----------------------------------------------------
+PROJECT STRUCTURE
+----------------------------------------------------
+
+src/
+  App.tsx                  — root routing (BrowserRouter + Routes)
+  main.tsx                 — React entry point
+  index.css                — global styles + Haven brand tokens + motion system
+
+  components/
+    Navbar.tsx             — sticky top navigation + auth dropdown
+    Footer.tsx             — site footer with links
+    AuthModal.tsx          — sign-in / sign-up dialog
+    ListingCard.tsx        — reusable listing card + skeleton
+    theme-provider.tsx     — light/dark theme provider
+    ui/                    — shadcn/ui component library
+
+  hooks/
+    useAuth.ts             — AuthProvider + useAuth hook (session state)
+    useReveal.ts           — IntersectionObserver for scroll animations
+
+  lib/
+    supabase.ts            — Supabase client + TypeScript types
+    utils.ts               — cn() helper
+
+  pages/
+    Home.tsx               — landing page with hero, modules, featured listings
+    ListingsPage.tsx       — per-type page (Buy/Rent/Land/Stays/Movers)
+    ListingDetail.tsx      — full listing view with gallery, map + sidebar
+    Dashboard.tsx          — user dashboard (saved, payments, profile)
+    CreateListing.tsx      — business/agent listing registration form
+
+----------------------------------------------------
+APPLICATION MODULES / ROUTES
+----------------------------------------------------
+
+  /            → Home (hero, search suggestions, modules, featured)
+  /buy         → Buy — "Ready to buy your home in Cameroon?"
+  /rent        → Rent — "Looking for the right place to rent?"
+  /land        → Land — "Want to buy land in Cameroon?"
+  /stays       → Stays — "Need a place to stay in Cameroon?"
+  /movers      → Movers — "Need help moving in or out?"
+  /listing/:id → Individual listing detail page
+  /dashboard   → User dashboard (requires sign-in)
+  /list        → Business registration — list property / service
+  /error       → Error / offline page (dino game)
+  /*           → 404 Not Found (catch-all for unknown routes)
+
+Each listing page is designed around ONE question that
+answers the user's intent, followed by a clear process
+(How It Works), a live Google Map, key cost/document
+information, and the listings grid.
+
+----------------------------------------------------
+GOOGLE MAPS INTEGRATION
+----------------------------------------------------
+
+Maps are embedded via the Google Maps Embed API:
+
+  ListingsPage.tsx:
+    - Shows a map of the selected city (or full Cameroon)
+    - Map updates when user changes the city filter
+    - Uses: /maps/embed/v1/place?key=KEY&q=CITY,+Cameroon
+
+  ListingDetail.tsx:
+    - Shows the exact property address on a map
+    - Uses: /maps/embed/v1/place?key=KEY&q=ADDRESS&zoom=15
+
+If VITE_GOOGLE_MAPS_API_KEY is not set, a placeholder
+fallback is shown instead of the iframe.
+
+Required Google Cloud APIs:
+  - Maps Embed API (for iframes)
+  - (Optional) Maps JavaScript API for advanced features
+
+----------------------------------------------------
+SEARCH SUGGESTIONS / AUTOCOMPLETE
+----------------------------------------------------
+
+Search bars on Home and each listing page support
+live suggestions powered by Supabase:
+
+  - Suggestions appear after 2+ characters typed
+  - Results show title, city, type, and compact price
+  - Click a suggestion to go directly to the listing
+  - Press Enter or click Search to run a full search
+  - Suggestions are scoped to the current module type
+    (e.g. on /stays only hotel rooms appear)
+
+Component: src/components/SearchSuggest.tsx
+
+----------------------------------------------------
+DARK / LIGHT MODE TOGGLE
+----------------------------------------------------
+
+A Sun/Moon toggle appears in the Navbar (desktop and
+mobile). Theme preference is saved to localStorage
+under the key "haven-theme".
+
+  Light | Dark | System (follows OS preference)
+
+ThemeProvider wraps the entire app in App.tsx.
+Component: src/components/mode-toggle.tsx
+
+----------------------------------------------------
+BUSINESS / AGENT LISTING REGISTRATION
+----------------------------------------------------
+
+Businesses and agents can list properties at /list
+(reachable via "List Property" in the navbar).
+
+The form supports all listing types:
+  Buy, Rent, Land, Hotel/Stay, Moving Service
+
+Fields:
+  - Listing type, title, description
+  - Price + unit (XAF, XAF/mo, XAF/night, etc.)
+  - Address and city
+  - Bedrooms, bathrooms, floor area (sqft)
+  - Amenities (multi-select)
+  - Photo URLs (up to 8)
+  - Business/agent name
+  - Optional badge
+
+Submitted listings are inserted into Supabase with
+the owner_id = signed-in user's UUID. Requires auth.
+Listings are published immediately (is_active = true).
+
+----------------------------------------------------
+HOTEL DATA
+----------------------------------------------------
+
+Real Cameroon hotel rooms have been seeded including:
+
+  WDC Apart Hotel (Douala, Bonapriso)
+  Marcsons Hotel (Douala, Bali)
+  Sawa Hotel (Douala, Akwa)
+  Akwa Palace Hotel (Douala, Akwa)
+  Pullman Douala Rabingha (Douala, Bonanjo)
+  Ibis Douala (Douala, Akwa)
+  Azur Hotel Douala (Douala, Bonanjo)
+  La Falaise Hotel (Yaoundé, Bastos)
+  Hotel Mont Fébé (Yaoundé)
+  Hôtel des Députés (Yaoundé, Nlongkak)
+  Crystal Palace Hotel (Bafoussam)
+  Paradise Hotel Kribi (Kribi)
+  Atlantic Beach Resort (Limbe)
+
+Access via /stays on the platform.
+
+----------------------------------------------------
+AUTHENTICATION
+----------------------------------------------------
+
+Haven uses Supabase email/password auth.
+
+- Sign Up:  enter name, email, password (min 6 chars)
+- Sign In:  email + password
+- Sessions persist via localStorage (Supabase default)
+- Email confirmation is OFF (users sign in immediately)
+- Saving listings requires a signed-in account
+
+----------------------------------------------------
+PAYMENT METHODS SUPPORTED
+----------------------------------------------------
+
+  MTN Mobile Money (MoMo)
+  Orange Mobile Money
+  Bitcoin (crypto wallet)
+  PayPal
+  Virtual Card
+
+Payment method data is stored in Supabase.
+No live payment processing — UI for storing preferred
+payment accounts only.
+
+----------------------------------------------------
+BRAND COLORS — 70/30/10 Rule
+----------------------------------------------------
+
+  70%  --background:                  #FFFFFF
+       White — dominant backgrounds and surfaces
+
+  30%  --foreground / --haven-black:  #1b3ea2
+       Deep Navy Blue — text, headings, dark sections, footer
+
+  10%  --primary  / --haven-gold:     #e24eea
+       Vivid Magenta — CTAs, accents, primary buttons, badges
+
+  Supporting:
+  --muted-foreground: #6B7BC0   (Medium Blue — secondary text)
+  --secondary:        #EEF0FB   (Light Blue Tint)
+  --border:           #CDD3F0   (Light Blue-Gray border)
+  --card:             #FAFAFE   (Near-white with blue tint)
+  --haven-cream:      #F0EEFF   (Lavender tint — muted surfaces)
+
+  Dark mode base: #0B1230 (deep navy), primary: #f080f5 (lighter magenta)
+
+----------------------------------------------------
+ERROR & NOT-FOUND PAGES
+----------------------------------------------------
+
+  404 Not Found  → src/pages/NotFound.tsx
+    - Gradient "404" text (magenta → navy)
+    - Renders for any unknown route via catch-all *
+    - Also rendered by ListingDetail when listing ID not found
+
+  Error / Offline → src/pages/ErrorPage.tsx
+    - Chrome dinosaur-style interactive game
+    - Click/spacebar to jump the dino over cacti
+    - Renders when Supabase returns a network error
+    - Also accessible at /error for testing
+    - High-score persisted in localStorage (haven-dino-hi)
+
+----------------------------------------------------
+TYPOGRAPHY
+----------------------------------------------------
+
+  Fraunces  — editorial display serif (headings, hero)
+  DM Sans   — humanist geometric sans-serif (body, UI)
+
+  CSS custom properties:
+    --font-fraunces: 'Fraunces', Georgia, serif
+    --font-dm-sans:  'DM Sans', system-ui, sans-serif
+
+  h1–h5 automatically use Fraunces.
+  Body text uses DM Sans.
+
+----------------------------------------------------
+PAGE CONTENT ARCHITECTURE (ListingsPage)
+----------------------------------------------------
+
+Each listing page type answers ONE user question:
+
+  Buy:     "Ready to buy your home in Cameroon?"
+  Rent:    "Looking for the right place to rent?"
+  Land:    "Want to buy land in Cameroon?"
+  Stays:   "Need a place to stay in Cameroon?"
+  Movers:  "Need help moving in or out?"
+
+Then provides:
+  1. How It Works — numbered step-by-step process
+  2. Google Maps  — city/country context map
+  3. Key Info     — costs, documents needed, timeline
+  4. Listings Grid — filtered, sorted results
+
+----------------------------------------------------
+MOTION SYSTEM (src/index.css)
+----------------------------------------------------
+
+  .reveal          — scroll-triggered fade-up (via useReveal)
+  .stagger         — staggered child animations
+  .shimmer-bg      — skeleton loading shimmer
+
+  Keyframes: fade-up, fade-in, scale-in, float, shimmer
+  Respects prefers-reduced-motion automatically.
+
+====================================================
