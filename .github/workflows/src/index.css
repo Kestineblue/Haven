@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading: var(--font-fraunces);
+  --font-body: var(--font-lato);
+}
+
+/*
+  ============================================================
+  HAVEN PLATFORM THEME — Premium Edition
+  ============================================================
+  Background:     #FFFFFF   White (primary bg)
+  Secondary bg:   #F5F5F5   Light grey (card surfaces)
+  Tertiary bg:    #1A1A1A   Dark (hero sections, footer)
+  Accent bg:      #FAF8F0   Warm cream (alternating sections)
+  Primary:        #FFD700   Bright Yellow (CTAs, accents)
+  Secondary:      #C0C0C0   Silver (badges, secondary accents)
+  Text:           #1A1A1A   Dark (primary text)
+  Muted text:     #6B6B6B   Medium grey
+
+  Typography: Fraunces (display/headings) + Lato (body)
+  ============================================================
+*/
+
+:root {
+  --radius: 0.625rem;
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-lato: 'Lato', system-ui, -apple-system, sans-serif;
+
+  /* ── Backgrounds ── */
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+
+  /* ── Card surfaces ── */
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+
+  /* ── Primary: Bright Yellow ── */
+  --primary: #FFD700;
+  --primary-foreground: #1A1A1A;
+
+  /* ── Secondary: Silver ── */
+  --secondary: #C0C0C0;
+  --secondary-foreground: #1A1A1A;
+
+  /* ── Muted ── */
+  --muted: #F5F5F5;
+  --muted-foreground: #6B6B6B;
+
+  /* ── Accent: Silver ── */
+  --accent: #C0C0C0;
+  --accent-foreground: #1A1A1A;
+
+  --destructive: #E04545;
+  --destructive-foreground: #FFFFFF;
+
+  /* ── Borders & inputs ── */
+  --border: #E8E8E8;
+  --input: #E8E8E8;
+  --ring: #FFD700;
+
+  /* ── Charts ── */
+  --chart-1: #FFD700;
+  --chart-2: #C0C0C0;
+  --chart-3: #1A1A1A;
+  --chart-4: #6B6B6B;
+  --chart-5: #E04545;
+
+  /* ── Sidebar ── */
+  --sidebar: #F5F5F5;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #FFD700;
+  --sidebar-primary-foreground: #1A1A1A;
+  --sidebar-accent: #C0C0C0;
+  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-border: #E8E8E8;
+  --sidebar-ring: #FFD700;
+
+  /* ── Haven custom tokens ── */
+  --haven-cream: #FAF8F0;
+  --haven-dark: #1A1A1A;
+  --haven-silver: #C0C0C0;
+  --haven-yellow: #FFD700;
+  --haven-yellow-dark: #E6C200;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-lato);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-fraunces);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================================
+   HAVEN PREMIUM UTILITY CLASSES
+   ============================================================ */
+
+@layer utilities {
+  .bg-haven-cream { background-color: var(--haven-cream); }
+  .bg-haven-dark { background-color: var(--haven-dark); }
+  .bg-haven-silver { background-color: var(--haven-silver); }
+  .text-haven-yellow { color: var(--haven-yellow); }
+  .text-haven-yellow-dark { color: var(--haven-yellow-dark); }
+  .border-haven-yellow { border-color: var(--haven-yellow); }
+
+  /* Premium card with subtle gradient border */
+  .card-premium {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card-premium:hover {
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    transform: translateY(-2px);
+  }
+
+  /* Dark section with subtle texture */
+  .section-dark {
+    background-color: var(--haven-dark);
+    color: #FFFFFF;
+    position: relative;
+  }
+  .section-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,215,0,0.04) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(192,192,192,0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Cream section */
+  .section-cream {
+    background-color: var(--haven-cream);
+  }
+
+  /* Silver section */
+  .section-silver {
+    background-color: #EBEBEB;
+  }
+
+  /* Premium gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--haven-yellow) 0%, var(--haven-yellow-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hero overlay gradient */
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, rgba(26,26,26,0.7) 100%);
+  }
+  .hero-overlay-left {
+    background: linear-gradient(90deg, rgba(26,26,26,0.85) 0%, rgba(26,26,26,0.4) 50%, transparent 100%);
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: var(--font-lato);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--haven-yellow-dark);
+  }
+  .section-label-light {
+    font-family: var(--font-lato);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,215,0,0.9);
+  }
+
+  /* Premium button glow */
+  .btn-glow {
+    box-shadow: 0 4px 14px rgba(255,215,0,0.3);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+  .btn-glow:hover {
+    box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+    transform: translateY(-1px);
+  }
+}
+
+/* ============================================================
+   HAVEN MOTION SYSTEM
+   ============================================================ */
+
+@theme inline {
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-scale-in: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Staggered entrance helpers */
+.stagger > * {
+  opacity: 0;
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger > *:nth-child(4) { animation-delay: 0.26s; }
+.stagger > *:nth-child(5) { animation-delay: 0.33s; }
+.stagger > *:nth-child(6) { animation-delay: 0.40s; }
+.stagger > *:nth-child(7) { animation-delay: 0.47s; }
+.stagger > *:nth-child(8) { animation-delay: 0.54s; }
+
+/* Scroll-reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Shimmer skeleton overlay */
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 0%,
+    color-mix(in srgb, var(--muted) 40%, var(--card)) 50%,
+    var(--muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
